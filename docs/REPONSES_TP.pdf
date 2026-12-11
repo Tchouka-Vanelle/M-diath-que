@@ -1,0 +1,196 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4671 >>
+stream
+BT /F2 22 Tf 52 790.0 Td (Notes de compréhension et réponses aux) Tj ET
+BT /F2 22 Tf 52 763.0 Td (questions du TP) Tj ET
+BT /F1 9.8 Tf 52 726.0 Td (Ce document sert de support de révision pour expliquer les choix de l'implémentation. Pour les) Tj ET
+BT /F1 9.8 Tf 52 712.0 Td (expérimentations, effectuer temporairement le changement indiqué, observer la console/réseau, puis) Tj ET
+BT /F1 9.8 Tf 52 698.0 Td (restaurer le code nominal.) Tj ET
+BT /F2 14 Tf 52 680.0 Td (Étape 0 — Projet et outillage) Tj ET
+BT /F1 9.6 Tf 52 658.0 Td (•  Q0.1 — Le proxy garde une origine navigateur unique et évite de configurer CORS pour le serveur) Tj ET
+BT /F1 9.6 Tf 52 644.8 Td (pédagogique. En production, il faut un reverse proxy ou une API déployée à une origine autorisée.) Tj ET
+BT /F1 9.6 Tf 52 629.6 Td (•  Q0.2 — Vite résout l'alias au bundling ; TypeScript en a besoin séparément pour analyser les) Tj ET
+BT /F1 9.6 Tf 52 616.4 Td (imports. Sans l'un, éditeur/build TypeScript ou bundler ne sait pas résoudre @/….) Tj ET
+BT /F1 9.6 Tf 52 601.2 Td (•  Q0.3 — Une dépendance est nécessaire à l'exécution livrée au navigateur ou au serveur. Les outils de) Tj ET
+BT /F1 9.6 Tf 52 588.0 Td (compilation, lint, test et l'API d'exercice restent des outils de développement. Tailwind génère du CSS) Tj ET
+BT /F1 9.6 Tf 52 574.8 Td (à la compilation.) Tj ET
+BT /F1 9.6 Tf 52 559.6 Td (•  Q0.4 — tsc -b vérifie les types avant Vite. Vite transpile TypeScript mais n'empêche pas à lui seul) Tj ET
+BT /F1 9.6 Tf 52 546.4 Td (d'afficher une affectation de type erronée telle que const n: number = "abc".) Tj ET
+BT /F1 9.6 Tf 52 531.2 Td (•  Q0.5 — Toute variable VITE_ est incluse dans le client public. Une clé secrète doit rester côté) Tj ET
+BT /F1 9.6 Tf 52 518.0 Td (serveur.) Tj ET
+BT /F2 14 Tf 52 502.8 Td (Étape 1 — Types et validation) Tj ET
+BT /F1 9.6 Tf 52 480.8 Td (•  Q1.1 — Book est inféré du schéma Zod : contraintes et type dérivé ont une seule source,) Tj ET
+BT /F1 9.6 Tf 52 467.6 Td (contrairement à un type et son prédicat écrits séparément.) Tj ET
+BT /F1 9.6 Tf 52 452.4 Td (•  Q1.2 — Le formulaire connaît uniquement BookInput. Il ne doit pas envoyer id, borrowedBy ou dueDate,) Tj ET
+BT /F1 9.6 Tf 52 439.2 Td (que le serveur contrôle.) Tj ET
+BT /F1 9.6 Tf 52 424.0 Td (•  Q1.3 — JSON n'a pas de type Date portable. Une date ISO reste sérialisable, non ambiguë et) Tj ET
+BT /F1 9.6 Tf 52 410.8 Td (validable.) Tj ET
+BT /F1 9.6 Tf 52 395.6 Td (•  Q1.4 — Réutiliser les instances Intl évite de les recréer par appel. UTC empêche le fuseau local de) Tj ET
+BT /F1 9.6 Tf 52 382.4 Td (déplacer une date sans heure vers la veille.) Tj ET
+BT /F1 9.6 Tf 52 367.2 Td (•  Q1.5 — Record<Genre, string> détecte l'oubli d'un genre ; Record<string, string> perd cette) Tj ET
+BT /F1 9.6 Tf 52 354.0 Td (exhaustivité et accepte toute clé.) Tj ET
+BT /F2 14 Tf 52 338.8 Td (Étape 2 — Composants) Tj ET
+BT /F1 9.6 Tf 52 316.8 Td (•  Q2.1 — Les composants sont les fonctions React exécutées dans l'arbre ; les éléments sont les) Tj ET
+BT /F1 9.6 Tf 52 303.6 Td (descriptions JSX produites. Une carte par livre signifie six instances BookCard dans l'échantillon.) Tj ET
+BT /F1 9.6 Tf 52 288.4 Td (•  Q2.2 — Pick exprime le contrat minimal : Availability peut recevoir un objet ne contenant que) Tj ET
+BT /F1 9.6 Tf 52 275.2 Td (borrowedBy et dueDate.) Tj ET
+BT /F1 9.6 Tf 52 260.0 Td (•  Q2.3 — L'ID conserve l'identité d'une carte lorsque le tri change. Un index suit la position et peut) Tj ET
+BT /F1 9.6 Tf 52 246.8 Td (rattacher un state local au mauvais livre.) Tj ET
+BT /F1 9.6 Tf 52 231.6 Td (•  Q2.4 — sm: et lg: appliquent les colonnes aux largeurs d'écran correspondantes.) Tj ET
+BT /F2 14 Tf 52 216.4 Td (Étape 3 — State) Tj ET
+BT /F1 9.6 Tf 52 194.4 Td (•  Q3.1 — Les filtres sont partagés par plusieurs contrôles et la liste, donc leur parent commun les) Tj ET
+BT /F1 9.6 Tf 52 181.2 Td (possède. Sinon, chaque composant risquerait une valeur différente.) Tj ET
+BT /F1 9.6 Tf 52 166.0 Td (•  Q3.2 — L'ouverture des détails ne concerne qu'une carte et n'a pas besoin de remonter à toute la) Tj ET
+BT /F1 9.6 Tf 52 152.8 Td (page.) Tj ET
+BT /F1 9.6 Tf 52 137.6 Td (•  Q3.3 — La mise à jour fonctionnelle reçoit toujours la valeur la plus récente ; deux mises à jour) Tj ET
+BT /F1 9.6 Tf 52 124.4 Td (rapprochées ne se remplacent pas avec une closure ancienne.) Tj ET
+BT /F1 9.6 Tf 52 109.2 Td (•  Q3.4 — Un as Genre force le compilateur à croire une valeur arbitraire. Une valeur poesie passerait) Tj ET
+BT /F1 9.6 Tf 52 96.0 Td (donc comme genre malgré l'invariant faux.) Tj ET
+BT /F2 14 Tf 52 80.8 Td (Étapes 4–5 — Réseau et cache) Tj ET
+BT /F1 8 Tf 520 28 Td (1 / 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 5027 >>
+stream
+BT /F1 9.6 Tf 52 790.0 Td (•  Q4.1 — Une union loading | error | success interdit les états incohérents comme « chargement et) Tj ET
+BT /F1 9.6 Tf 52 776.8 Td (erreur sans données ».) Tj ET
+BT /F1 9.6 Tf 52 761.6 Td (•  Q4.2 — Le state est déjà déduit du chargement et de la requête ; le copier dans un effet produit un) Tj ET
+BT /F1 9.6 Tf 52 748.4 Td (rendu intermédiaire inutile.) Tj ET
+BT /F1 9.6 Tf 52 733.2 Td (•  Q4.3 — Un hook manuel doit ajouter cache, déduplication, annulation, retry, invalidation, gestion) Tj ET
+BT /F1 9.6 Tf 52 720.0 Td (des courses et revalidation.) Tj ET
+BT /F1 9.6 Tf 52 704.8 Td (•  Q5.1 — TanStack Query gère cache, pending/error/success, déduplication et tentative réseau.) Tj ET
+BT /F1 9.6 Tf 52 689.6 Td (•  Q5.2 — isPending indique qu'aucune donnée n'est disponible ; isFetching indique qu'une requête) Tj ET
+BT /F1 9.6 Tf 52 676.4 Td (tourne, y compris en arrière-plan.) Tj ET
+BT /F1 9.6 Tf 52 661.2 Td (•  Q5.3 — staleTime fixe la période où une donnée est considérée fraîche ; gcTime règle la durée de) Tj ET
+BT /F1 9.6 Tf 52 648.0 Td (conservation inactive. Un solde ou un droit d'accès ne devrait pas rester longtemps périmé.) Tj ET
+BT /F1 9.6 Tf 52 632.8 Td (•  Q5.4 — Une factory garde clé, fonction et options cohérentes entre composants, préchargement et) Tj ET
+BT /F1 9.6 Tf 52 619.6 Td (invalidations.) Tj ET
+BT /F2 14 Tf 52 604.4 Td (Étapes 6–9 — Navigation et URL) Tj ET
+BT /F1 9.6 Tf 52 582.4 Td (•  Q6.1 — / rend RootLayout, catalogue/:bookId rend BookPage dans son Outlet, et le lien du livre) Tj ET
+BT /F1 9.6 Tf 52 569.2 Td (correspond au paramètre bookId.) Tj ET
+BT /F1 9.6 Tf 52 554.0 Td (•  Q6.2 — Une instance de routeur conserve historique et état de navigation ; la recréer au rendu) Tj ET
+BT /F1 9.6 Tf 52 540.8 Td (détruirait cet état.) Tj ET
+BT /F1 9.6 Tf 52 525.6 Td (•  Q6.3 — NavLink expose l'état actif, Link navigue sans rechargement et useNavigate déclenche une) Tj ET
+BT /F1 9.6 Tf 52 512.4 Td (navigation depuis du code.) Tj ET
+BT /F1 9.6 Tf 52 497.2 Td (•  Q6.4 — replace remplace l'entrée courante pour ne pas revenir sur la redirection racine avec) Tj ET
+BT /F1 9.6 Tf 52 484.0 Td (précédent.) Tj ET
+BT /F1 9.6 Tf 52 468.8 Td (•  Q7.1 — Un utilisateur peut éditer l'URL, envoyer un lien ancien ou construire des paramètres) Tj ET
+BT /F1 9.6 Tf 52 455.6 Td (invalides ; tout état externe se valide.) Tj ET
+BT /F1 9.6 Tf 52 440.4 Td (•  Q7.2 — Un nouveau filtre peut réduire le nombre de pages, donc l'ancienne page serait hors plage.) Tj ET
+BT /F1 9.6 Tf 52 425.2 Td (•  Q7.3 — Le filtrage client répond vite sur un petit jeu déjà chargé ; le filtrage serveur limite les) Tj ET
+BT /F1 9.6 Tf 52 412.0 Td (données transférées et passe à l'échelle. Il n'existe pas de seuil fixe : volume, mémoire et réseau) Tj ET
+BT /F1 9.6 Tf 52 398.8 Td (comptent.) Tj ET
+BT /F1 9.6 Tf 52 383.6 Td (•  Q7.4 — Suspense remplacerait potentiellement le catalogue à chaque frappe si chaque paramètre) Tj ET
+BT /F1 9.6 Tf 52 370.4 Td (déclenche une nouvelle requête.) Tj ET
+BT /F1 9.6 Tf 52 355.2 Td (•  Q8.1 — Une feature rassemble tout ce qu'il faut pour comprendre, modifier ou supprimer une capacité) Tj ET
+BT /F1 9.6 Tf 52 342.0 Td (sans parcourir plusieurs dossiers transverses.) Tj ET
+BT /F1 9.6 Tf 52 326.8 Td (•  Q8.2 — Un shared dépendant d'une feature ne serait plus réellement partagé et créerait un cycle) Tj ET
+BT /F1 9.6 Tf 52 313.6 Td (architectural.) Tj ET
+BT /F1 9.6 Tf 52 298.4 Td (•  Q8.3 — L'index public forme une frontière d'import ; le linter empêche les autres features de viser) Tj ET
+BT /F1 9.6 Tf 52 285.2 Td (les fichiers internes.) Tj ET
+BT /F1 9.6 Tf 52 270.0 Td (•  Q9.1 — Un effet part après le rendu ; un hook Query part au rendu du composant ; un loader part) Tj ET
+BT /F1 9.6 Tf 52 256.8 Td (pendant la navigation avant le rendu de la fiche.) Tj ET
+BT /F1 9.6 Tf 52 241.6 Td (•  Q9.2 — Le cache évite de dupliquer les données et permet aux mutations d'invalider la fiche et les) Tj ET
+BT /F1 9.6 Tf 52 228.4 Td (listes ensemble.) Tj ET
+BT /F1 9.6 Tf 52 213.2 Td (•  Q9.3 — useSuspenseQuery suspend tant qu'il n'y a pas de données, donc data est défini dans le rendu) Tj ET
+BT /F1 9.6 Tf 52 200.0 Td (normal.) Tj ET
+BT /F1 9.6 Tf 52 184.8 Td (•  Q9.4 — Le catalogue doit rester visible pendant ses transitions \(recherche/pagination\) ; la fiche) Tj ET
+BT /F1 9.6 Tf 52 171.6 Td (bénéficie d'une navigation chargée avant affichage.) Tj ET
+BT /F2 14 Tf 52 156.4 Td (Étapes 10–13 — Session, mutations et UI) Tj ET
+BT /F1 9.6 Tf 52 134.4 Td (•  Q10.1 — Session et thème sont des états globaux client persistants ; Zustand donne un accès ciblé) Tj ET
+BT /F1 9.6 Tf 52 121.2 Td (sans englober toute l'arborescence dans un Context.) Tj ET
+BT /F1 9.6 Tf 52 106.0 Td (•  Q10.2 — Le stockage local est modifiable par l'utilisateur et par du code exécuté dans la page. Le) Tj ET
+BT /F1 9.6 Tf 52 92.8 Td (schéma évite de restaurer une forme invalide, mais le serveur doit encore autoriser chaque action.) Tj ET
+BT /F1 8 Tf 520 28 Td (2 / 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4579 >>
+stream
+BT /F1 9.6 Tf 52 790.0 Td (•  Q10.3 — Un cookie httpOnly, Secure, SameSite protège mieux un jeton contre sa lecture par JavaScript) Tj ET
+BT /F1 9.6 Tf 52 776.8 Td (; le serveur doit aussi prévenir CSRF selon le mode choisi.) Tj ET
+BT /F1 9.6 Tf 52 761.6 Td (•  Q10.4 — Le login simple utilise les Actions React et useFormStatus; le formulaire métier plus riche) Tj ET
+BT /F1 9.6 Tf 52 748.4 Td (a validation de champs et erreurs serveur, ce qui justifie React Hook Form.) Tj ET
+BT /F1 9.6 Tf 52 733.2 Td (•  Q10.5 — L'effet de thème synchronise React avec le DOM externe. À l'inverse, calculer des livres) Tj ET
+BT /F1 9.6 Tf 52 720.0 Td (filtrés dans un effet copie une valeur dérivable et ajoute un rendu.) Tj ET
+BT /F1 9.6 Tf 52 704.8 Td (•  Q11.1 — Le nombre d'emprunts est une donnée serveur partagée, donc Query la met en cache et la) Tj ET
+BT /F1 9.6 Tf 52 691.6 Td (réactualise après mutation.) Tj ET
+BT /F1 9.6 Tf 52 676.4 Td (•  Q11.2 — La clé préfixe books cible toutes les fiches/listes ; seules les requêtes actives sont) Tj ET
+BT /F1 9.6 Tf 52 663.2 Td (relancées immédiatement.) Tj ET
+BT /F1 9.6 Tf 52 648.0 Td (•  Q11.3 — Le retour est une action simple à annuler localement ; l'emprunt dépend de limites et de) Tj ET
+BT /F1 9.6 Tf 52 634.8 Td (conflits du serveur.) Tj ET
+BT /F1 9.6 Tf 52 619.6 Td (•  Q11.4 — Annuler évite qu'une requête ancienne réécrive le cache après le retrait optimiste.) Tj ET
+BT /F1 9.6 Tf 52 604.4 Td (•  Q11.5 — Le serveur expose un code stable ; le client peut traduire proprement sans dépendre de texte) Tj ET
+BT /F1 9.6 Tf 52 591.2 Td (localisé ou de détails d'implémentation.) Tj ET
+BT /F1 9.6 Tf 52 576.0 Td (•  Q12.1 — Une règle de domaine change dans le schéma unique, et les types/formulaires/API qui) Tj ET
+BT /F1 9.6 Tf 52 562.8 Td (l'utilisent suivent automatiquement.) Tj ET
+BT /F1 9.6 Tf 52 547.6 Td (•  Q12.2 — Le client peut être contourné ; l'unicité exige une vérification atomique centrale car deux) Tj ET
+BT /F1 9.6 Tf 52 534.4 Td (utilisateurs peuvent soumettre en même temps.) Tj ET
+BT /F1 9.6 Tf 52 519.2 Td (•  Q12.3 — Le login reste une action HTML intégrée à React 19 ; le formulaire d'ajout utilise RHF pour) Tj ET
+BT /F1 9.6 Tf 52 506.0 Td (erreurs par champ, resolver et soumission asynchrone.) Tj ET
+BT /F1 9.6 Tf 52 490.8 Td (•  Q13.1 — shadcn donne le contrôle du code copié dans le projet ; il faut ensuite maintenir ses) Tj ET
+BT /F1 9.6 Tf 52 477.6 Td (composants.) Tj ET
+BT /F1 9.6 Tf 52 462.4 Td (•  Q13.2 — Radix fournit des comportements accessibles sans imposer le rendu visuel ; MUI fournit aussi) Tj ET
+BT /F1 9.6 Tf 52 449.2 Td (une présentation et un système de composants complet.) Tj ET
+BT /F1 9.6 Tf 52 434.0 Td (•  Q13.3 — Le CSS-in-JS runtime calcule des styles côté navigateur et peut ajouter coût d'exécution ;) Tj ET
+BT /F1 9.6 Tf 52 420.8 Td (Tailwind génère les classes avant déploiement.) Tj ET
+BT /F2 14 Tf 52 405.6 Td (Étape 14 — Tests) Tj ET
+BT /F1 9.6 Tf 52 383.6 Td (•  Q14.1 — MSW intercepte au niveau HTTP et laisse tourner vraie API cliente, validation, cache et) Tj ET
+BT /F1 9.6 Tf 52 370.4 Td (composants ; un mock de module court-circuiterait cette chaîne.) Tj ET
+BT /F1 9.6 Tf 52 355.2 Td (•  Q14.2 — Rôles et labels testent l'interface telle qu'une personne ou une technologie d'assistance la) Tj ET
+BT /F1 9.6 Tf 52 342.0 Td (trouve, sans coupler le test au CSS.) Tj ET
+BT /F1 9.6 Tf 52 326.8 Td (•  Q14.3 — Un client neuf évite qu'une donnée ou un statut d'un test contamine le suivant.) Tj ET
+BT /F1 9.6 Tf 52 311.6 Td (•  Q14.4 — Les tests de schémas/format sont unitaires ; les parcours avec routeur et MSW sont) Tj ET
+BT /F1 9.6 Tf 52 298.4 Td (d'intégration. Playwright vérifierait aussi vrai navigateur, clavier, réseau et rendu complet.) Tj ET
+BT /F2 14 Tf 52 283.2 Td (Réponses aux expérimentations) Tj ET
+BT /F1 9.8 Tf 52 261.2 Td (Les expérimentations E0–E14 sont des manipulations temporaires \(type erroné, valeur d'URL forgée,) Tj ET
+BT /F1 9.8 Tf 52 247.2 Td (serveur retardé, suppression de clé, requête retardée, localStorage altéré, panne réseau\). Le code) Tj ET
+BT /F1 9.8 Tf 52 233.2 Td (nominal les rend observables : TypeScript rejette les formes incorrectes, Zod donne des valeurs par) Tj ET
+BT /F1 9.8 Tf 52 219.2 Td (défaut ou des erreurs, les clés de cache séparent les filtres, et la mutation optimiste restaure sa) Tj ET
+BT /F1 9.8 Tf 52 205.2 Td (copie. Pour chaque expérience, noter le résultat dans le document rendu puis restaurer le fichier) Tj ET
+BT /F1 9.8 Tf 52 191.2 Td (avant commit.) Tj ET
+BT /F1 8 Tf 520 28 Td (3 / 3) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000230 00000 n 
+0000000332 00000 n 
+0000000468 00000 n 
+0000005191 00000 n 
+0000005327 00000 n 
+0000010406 00000 n 
+0000010543 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+15175
+%%EOF
