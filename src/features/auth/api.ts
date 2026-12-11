@@ -1,0 +1,6 @@
+// Valide l'identité renvoyée par le serveur ; le mot de passe n'est jamais conservé dans la session.
+import { z } from "zod";
+import { http } from "@/shared/api/http";
+export const UserSchema = z.object({ id: z.string(), email: z.email(), name: z.string(), role: z.enum(["member", "admin"]) });
+export type User = z.infer<typeof UserSchema>;
+export function login(email: string, password: string) { return http("/login", UserSchema, { method: "POST", body: JSON.stringify({ email, password }) }); }
