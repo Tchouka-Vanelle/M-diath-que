@@ -2,6 +2,8 @@
 
 Ce document sert de support de révision pour expliquer les choix de l'implémentation. Pour les expérimentations, effectuer temporairement le changement indiqué, observer la console/réseau, puis restaurer le code nominal.
 
+**Dépôt GitHub du projet :** https://github.com/Tchouka-Vanelle/M-diath-que
+
 ## Étape 0 — Projet et outillage
 
 - **Q0.1** Le proxy garde une origine navigateur unique et évite de configurer CORS pour le serveur pédagogique. En production, il faut un reverse proxy ou une API déployée à une origine autorisée.
