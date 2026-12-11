@@ -1,6 +1,6 @@
 # Médiathèque — TP React 4
 
-Application React + TypeScript construite autour de l'API pédagogique fournie. Le détail des dossiers, des flux de données et des choix techniques est expliqué dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Les réponses aux questions du sujet sont dans [docs/REPONSES_TP.md](docs/REPONSES_TP.md) et dans le fichier texte [docs/REPONSES_TP.txt](docs/REPONSES_TP.txt) à déposer sur Moodle.
+Application React + TypeScript construite autour de l'API pédagogique fournie. Le détail des dossiers, des flux de données et des choix techniques est expliqué dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Les réponses aux questions du sujet sont dans [docs/REPONSES_TP.md](docs/REPONSES_TP.md), le fichier texte [docs/REPONSES_TP.txt](docs/REPONSES_TP.txt) et le [PDF à déposer sur Moodle](docs/REPONSES_TP.pdf).
 
 ## Démarrer
 
